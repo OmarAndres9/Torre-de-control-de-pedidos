@@ -1,0 +1,24 @@
+{
+  "name": "whatsapp-local-gateway",
+  "version": "1.0.0",
+  "description": "Microservicio ligero de WhatsApp Web para escaneo de QR y envío automatizado sin confirmación",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@hapi/boom": "^10.0.1",
+    "@supabase/supabase-js": "^2.115.0",
+    "@whiskeysockets/baileys": "^6.6.0",
+    "axios": "^1.6.7",
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^4.18.2",
+    "qrcode": "^1.5.3",
+    "ws": "^8.18.0"
+  },
+  "overrides": {
+    "qs": "^6.15.4"
+  }
+}

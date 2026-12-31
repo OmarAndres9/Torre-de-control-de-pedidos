@@ -1,0 +1,50 @@
+# ==============================================================================
+# DOCKER COMPOSE OVERRIDE — DESARROLLO LOCAL (Hot Reload + Vite HMR)
+# Uso: docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+# ==============================================================================
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: backend-dev
+    ports: !override
+      - "8000:8000"
+    command: ["sh", "-c", "uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir /app/backend --reload-dir /app/etl --timeout-graceful-shutdown 2"]
+    volumes:
+      - ./backend:/app/backend
+      - ./etl:/app/etl
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: frontend-dev
+    container_name: orderflow_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_BACKEND_URL=http://backend:8000
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+    depends_on:
+      - backend
+    networks:
+      - orderflow_network
+
+  etl:
+    volumes:
+      - ./backend:/app/backend
+      - ./etl:/app/etl
+
+  whatsapp-gw:
+    volumes:
+      - ./whatsapp-gw:/app
+      - whatsapp_node_modules:/app/node_modules
+
+volumes:
+  frontend_node_modules:
+  whatsapp_node_modules:

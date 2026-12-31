@@ -1,0 +1,33 @@
+# ==============================================================================
+# DEPENDENCIAS DEL BACKEND Y MOTOR ETL (PYTHON 3.11+) — VERSIONES FIJAS
+# ==============================================================================
+
+# Framework Web y Servidor ASGI
+fastapi==0.141.1
+uvicorn[standard]==0.52.4
+starlette==1.6.0
+python-multipart==0.0.32
+
+# Validación de Datos y Modelos
+pydantic==2.13.5
+pydantic-core==2.46.5
+
+# Conexión a Base de Datos PostgreSQL y Supabase
+psycopg2-binary==2.9.13
+
+# Clientes HTTP Asíncronos y Síncronos
+httpx==0.28.1
+requests==2.32.3
+
+# Variables de Entorno y Utilidades
+python-dotenv==1.2.3
+PyJWT==2.10.1
+msal==1.31.1
+
+# Procesamiento de Hojas de Cálculo (Excel, CSV, Calamine, Polars)
+pandas==2.3.3
+openpyxl==3.1.5
+polars==1.44.2
+pyxlsb==1.0.10
+python-calamine==0.8.2
+fastexcel==0.21.0

@@ -1,0 +1,74 @@
+# Dependencias de Node
+node_modules/
+frontend/node_modules/
+whatsapp-gw/node_modules/
+
+# Archivos de entorno y credenciales (NUNCA versionar)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+frontend/.env
+frontend/.env.local
+
+# Builds de producción del frontend
+/dist/
+frontend/dist/
+
+# Caché y archivos compilados de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# Entornos virtuales de Python
+.venv/
+venv/
+ENV/
+env/
+
+# Archivos del sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# Sesiones, credenciales y estado local en tiempo de ejecución
+whatsapp-gw/auth_info_baileys/
+whatsapp-gw/tmp/
+whatsapp-gw/lid_map.json
+whatsapp-gw/chat_names_map.json
+backend/*_state.json
+backend/ia_grupo_sugerencias.json
+backend/data/*_state.json
+backend/uploads/
+scratch/
+*.tmp
+*.zip
+
+# Archivos Excel/CSV operativos (se permiten únicamente los de demostración ficticios)
+*.xlsx
+*.xlsb
+*.xls
+*.csv
+!demo_data/excel/*.xlsx
+
+# Directorios de descargas y datos locales del ETL
+downloads_*/
+data/input/
+
+# Logs locales y cachés de tokens
+*.log
+.msal_cache.bin
+*.token
+sharepoint_session.json
+auth_info.json
+login_*.py
